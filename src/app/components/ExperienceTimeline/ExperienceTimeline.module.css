@@ -26,8 +26,8 @@
   position: absolute;
   top: 0.35rem;
   left: -1.55rem;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   background: #1a1a1a;
 }
@@ -65,7 +65,7 @@
   color: rgba(0, 0, 0, 0.72);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 512px) {
   .timeline {
     padding-left: 1.5rem;
   }
@@ -76,8 +76,8 @@
 
   .marker {
     left: -1.15rem;
-    width: 8px;
-    height: 8px;
+    width: 6.4px;
+    height: 6.4px;
   }
 
   .item {

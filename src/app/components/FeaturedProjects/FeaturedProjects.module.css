@@ -51,7 +51,7 @@
   color: rgba(0, 0, 0, 0.5);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 512px) {
   .item {
     grid-template-columns: 1fr;
     row-gap: 0.5rem;

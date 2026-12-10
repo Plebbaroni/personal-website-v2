@@ -11,7 +11,12 @@
   z-index: 10;
 }
 
-@media (max-width: 900px) {
+.icon {
+  width: 60px;
+  height: auto;
+}
+
+@media (max-width: 720px) {
   .wrapper {
     width: 100%;
     height: auto;
@@ -25,9 +30,9 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 512px) {
   .icon {
-    width: 60px;
+    width: 48px;
     height: auto;
   }
 }

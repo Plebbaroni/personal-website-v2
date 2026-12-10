@@ -9,7 +9,7 @@
 }
 
 .sectionEyebrow {
-  width: min(95%, 800px);
+  width: min(95%, 640px);
   margin-bottom: 0.75rem;
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.85rem;
@@ -20,10 +20,10 @@
 }
 
 .caption {
-  width: min(100%, 280px);
+  width: min(100%, 224px);
   text-align: left;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 8px;
+  font-size: 6.4px;
   font-weight: lighter;
   color: rgba(0, 0, 0, 0.6);
   opacity: 1;
@@ -31,27 +31,27 @@
 }
 
 .meimg {
-  width: min(280px, 100%);
+  width: min(224px, 100%);
   height: auto;
   max-width: 100%;
   object-fit: cover;
 }
 
 .me {
-  width: min(100%, 280px);
+  width: min(100%, 224px);
 }
 
 .divider {
   width: 100%;
-  max-width: 180px;
+  max-width: 144px;
   height: 0.5px;
   background-color: rgba(0, 0, 0, 0.2);
-  margin: 15px;
+  margin: 12px;
 }
 
 .introtext {
-  max-width: 800px;
-  width: min(95%, 800px);
+  max-width: 640px;
+  width: min(95%, 640px);
   margin: 0 auto;
   text-align: left;
   word-wrap: break-word;
@@ -76,8 +76,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
-  max-width: 800px;
-  width: min(95%, 800px);
+  max-width: 640px;
+  width: min(95%, 640px);
   font-size: clamp(1rem, 0.9rem + 0.9vw, 1.3rem);
   font-family: "IBM Plex Mono", monospace;
 }
@@ -95,19 +95,19 @@
   font-family: "IBM Plex Mono", monospace;
 }
 
-@media (max-width: 1280px) {
-  .meimg {
-    width: 220px;
-  }
-}
-
 @media (max-width: 1024px) {
   .meimg {
-    width: 180px;
+    width: 176px;
   }
 }
 
-@media (max-width:900px) {
+@media (max-width: 819.2px) {
+  .meimg {
+    width: 144px;
+  }
+}
+
+@media (max-width:720px) {
   .wrapper {
     justify-content: center;
   }
@@ -130,29 +130,29 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 614.4px) {
   .meimg {
-    width: 140px;
+    width: 112px;
   }
 
   .caption,
   .me {
-    width: min(100%, 140px);
+    width: min(100%, 112px);
   }
 
   .divider {
-    margin: 12px 0;
+    margin: 9.6px 0;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 384px) {
   .meimg {
-    width: 120px;
+    width: 96px;
   }
 
   .caption,
   .me {
-    width: min(100%, 120px);
+    width: min(100%, 96px);
   }
 
   .links {
@@ -164,16 +164,16 @@
   }
 }
 
-@media (max-height: 800px) {
-  .meimg { width: 240px; }
-}
-
-@media (max-height: 750px) {
-  .meimg { width: 200px; }
+@media (max-height: 640px) {
+  .meimg { width: 192px; }
 }
 
 @media (max-height: 600px) {
   .meimg { width: 160px; }
+}
+
+@media (max-height: 480px) {
+  .meimg { width: 128px; }
 }
 
 .metadata {
@@ -183,7 +183,7 @@
   writing-mode: vertical-rl;
   text-orientation: mixed;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 10px;
+  font-size: 8px;
   font-weight: lighter;
   color: rgba(0, 0, 0, 0.6);
   opacity: 0.7;
@@ -193,8 +193,8 @@
 }
 
 .thankswrapper {
-  min-width: min(700px, 100%);
-  max-width: 1200px;
+  min-width: min(560px, 100%);
+  max-width: 960px;
   height: 3rem;
   width: 100%;
   display: flex;
@@ -205,7 +205,7 @@
 .thanks {
   align-items: right;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 10px;
+  font-size: 8px;
   font-weight: lighter;
   color: rgba(0, 0, 0, 0.6);
 }

@@ -9,7 +9,7 @@
 }
 
 .inner {
-  width: min(95%, 800px);
+  width: min(95%, 640px);
   padding-top: 1rem;
   border-top: 0.5px solid rgba(0, 0, 0, 0.16);
 }
@@ -44,7 +44,7 @@
   color: inherit;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 512px) {
   .footer {
     padding: 2.5rem 0 3.25rem;
   }

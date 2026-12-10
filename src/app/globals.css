@@ -14,11 +14,15 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  font-size: 16px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+/* Site is designed at 80% scale; rem units follow this. */
+html {
+  font-size: 80%;
 }
 
 body {

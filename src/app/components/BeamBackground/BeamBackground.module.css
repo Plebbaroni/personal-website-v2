@@ -1,0 +1,25 @@
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  /* Fade beams out over the content column (640px wide, nudged right by the sidebar padding). */
+  --clear-left: calc(50% - 300px);
+  --clear-right: calc(50% + 380px);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 calc(var(--clear-left) - 140px),
+    transparent var(--clear-left),
+    transparent var(--clear-right),
+    #000 calc(var(--clear-right) + 140px)
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(var(--clear-left) - 140px),
+    transparent var(--clear-left),
+    transparent var(--clear-right),
+    #000 calc(var(--clear-right) + 140px)
+  );
+}

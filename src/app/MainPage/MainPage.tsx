@@ -5,10 +5,12 @@ import LandingPageContent from '@/app/components/LandingPageContent/LandingPageC
 import ExperienceTimeline from '@/app/components/ExperienceTimeline/ExperienceTimeline'
 import FeaturedProjects from '@/app/components/FeaturedProjects/FeaturedProjects'
 import Footer from '@/app/components/Footer/Footer'
+import BeamBackground from '@/app/components/BeamBackground/BeamBackground'
 
 function MainPage() {
   return (
     <div className={classes.wrapper}>
+      <BeamBackground/>
       <Sidebar/>
       <main className={classes.pageContent}>
         <section className={classes.heroSection}>
