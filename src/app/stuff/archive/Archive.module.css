@@ -1,0 +1,143 @@
+.section {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  padding: 7rem 0 5rem;
+}
+
+.intro {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 0.9rem + 0.9vw, 1.3rem);
+  font-weight: lighter;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.96);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0;
+  font-size: 0.95rem;
+}
+
+.filterItem {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.filterDivider {
+  margin: 0 0.5rem;
+  color: rgba(0, 0, 0, 0.3);
+}
+
+.filter {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: rgba(0, 0, 0, 0.5);
+  transition: color 0.15s ease;
+}
+
+.filter:hover,
+.filter:focus-visible,
+.filterActive {
+  color: rgba(0, 0, 0, 0.92);
+}
+
+.filter:focus-visible {
+  outline: 1px dashed rgba(0, 0, 0, 0.45);
+  outline-offset: 3px;
+}
+
+.count {
+  margin-left: 0.2rem;
+  font-size: 0.7em;
+  vertical-align: super;
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.rule {
+  height: 0.5px;
+  margin: 1rem 0 0.5rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.empty {
+  padding: 2rem 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.list {
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 4rem 4.5rem 1fr;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+
+.date,
+.type {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.body {
+  min-width: 0;
+}
+
+.title {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.92);
+  overflow-wrap: anywhere;
+}
+
+.title:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.meta {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.thumb {
+  display: block;
+  width: min(100%, 224px);
+  height: auto;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 512px) {
+  .section {
+    padding-top: 6rem;
+  }
+
+  .entry {
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .body {
+    grid-column: 1 / -1;
+  }
+}
+
+.by {
+  color: rgba(0, 0, 0, 0.4);
+}

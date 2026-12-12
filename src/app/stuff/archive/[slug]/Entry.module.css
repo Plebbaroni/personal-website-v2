@@ -1,0 +1,154 @@
+.section {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  padding: 7rem 0 5rem;
+}
+
+.back {
+  color: inherit;
+  transition: color 0.15s ease;
+}
+
+.back:hover {
+  color: rgba(0, 0, 0, 0.92);
+}
+
+.title {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: rgba(0, 0, 0, 0.92);
+}
+
+.meta {
+  margin-bottom: 1.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.original:hover {
+  color: rgba(0, 0, 0, 0.92);
+}
+
+.description {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 0.9rem + 0.9vw, 1.3rem);
+  font-weight: lighter;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.96);
+}
+
+.embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.5rem;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+/* Your markdown write-up. */
+.prose {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.prose h2,
+.prose h3 {
+  margin-top: 1.8em;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.92);
+}
+
+.prose h2 {
+  font-size: 1.2rem;
+}
+
+.prose h3 {
+  font-size: 1.05rem;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(0, 0, 0, 0.3);
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+
+.prose blockquote {
+  padding-left: 1em;
+  border-left: 0.5px solid rgba(0, 0, 0, 0.3);
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.prose code {
+  font-size: 0.9em;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.1em 0.3em;
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 0.8em 1em;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.tags {
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.rule {
+  height: 0.5px;
+  margin: 2rem 0 1rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 512px) {
+  .section {
+    padding-top: 6rem;
+  }
+}

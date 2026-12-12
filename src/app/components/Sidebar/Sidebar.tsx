@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import classes from "./Sidebar.module.css";
 
@@ -17,6 +17,7 @@ const HOME_SECTION = "home";
 
 function Sidebar({ items }: { items: NavItem[] }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(HOME_SECTION);
 
@@ -106,7 +107,8 @@ function Sidebar({ items }: { items: NavItem[] }) {
               >
                 {items.map((item, i) => {
                   const isLast = i === items.length - 1;
-                  const isActive = !!item.section && active === item.section;
+                  // Section links highlight while scrolled into view; page links highlight on their own page.
+                  const isActive = item.section ? active === item.section : !!item.href && item.href === pathname;
                   return (
                     <motion.li
                       key={item.label}
@@ -124,7 +126,7 @@ function Sidebar({ items }: { items: NavItem[] }) {
                           item.disabled ? classes.disabled : "",
                         ].join(" ")}
                         onClick={() => goTo(item)}
-                        aria-current={isActive ? "location" : undefined}
+                        aria-current={isActive ? (item.href ? "page" : "location") : undefined}
                         aria-disabled={item.disabled || undefined}
                         tabIndex={item.disabled ? -1 : 0}
                       >
