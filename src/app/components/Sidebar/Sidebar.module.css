@@ -9,11 +9,114 @@
   align-items: flex-start;
   justify-content: center;
   z-index: 10;
+  /* The column itself never blocks clicks; only the logo and links do. */
+  pointer-events: none;
+}
+
+.column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.iconButton {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 50%;
+}
+
+.iconButton:focus-visible {
+  outline: 1px dashed rgba(0, 0, 0, 0.45);
+  outline-offset: 4px;
 }
 
 .icon {
+  display: block;
   width: 60px;
   height: auto;
+}
+
+/* Rail hangs from the centre of the logo. */
+.rail {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  pointer-events: auto;
+}
+
+.railLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.5px;
+  height: calc(100% - 0.7rem);
+  background: rgba(0, 0, 0, 0.35);
+  transform-origin: top;
+}
+
+.railList {
+  list-style: none;
+  padding-top: 0.4rem;
+}
+
+.railLink {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.3rem 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: lighter;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  white-space: nowrap;
+  color: rgba(0, 0, 0, 0.6);
+  transition: color 0.15s ease;
+}
+
+.branch {
+  /* Shift the branch glyph so its stem sits on the rail line. */
+  margin-left: -0.32em;
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.railLink:hover,
+.railLink:focus-visible {
+  color: rgba(0, 0, 0, 0.92);
+  outline: none;
+}
+
+.railLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.active {
+  color: rgba(0, 0, 0, 0.92);
+}
+
+.active::after {
+  content: " ←";
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.disabled,
+.disabled:hover {
+  cursor: default;
+  color: rgba(0, 0, 0, 0.3);
+}
+
+.soon {
+  font-size: 0.7em;
+  color: rgba(0, 0, 0, 0.3);
 }
 
 @media (max-width: 720px) {
@@ -22,17 +125,25 @@
     height: auto;
     padding: 1.25rem 1rem 0;
     justify-content: flex-start;
-    pointer-events: none;
   }
 
-  .wrapper > * {
-    pointer-events: auto;
+  .column {
+    align-items: flex-start;
+  }
+
+  .rail {
+    left: 30px; /* centre of the 60px logo */
+    padding: 0.25rem 1rem 0.5rem 0;
+    background: rgba(250, 250, 248, 0.92);
   }
 }
 
 @media (max-width: 512px) {
   .icon {
     width: 48px;
-    height: auto;
+  }
+
+  .rail {
+    left: 24px;
   }
 }
