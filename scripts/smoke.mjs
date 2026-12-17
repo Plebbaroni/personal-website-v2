@@ -109,7 +109,7 @@ async function checkDrafts(send) {
   const image = JSON.parse(upload.text).doc;
   check("uploads get an unguessable name", /^[0-9a-f-]{36}\.webp$/.test(image?.filename ?? ""), upload.text);
 
-  const entry = { url: "https://example.com/", type: "article", description: "About it", by: "Someone", cover: image.id };
+  const entry = { url: "https://example.invalid/", type: "article", description: "About it", by: "Someone", cover: image.id };
   const create = async (data, draft) => {
     const r = await asAdmin("POST", `/api/archive?draft=${draft}`, { ...entry, ...data, _status: draft ? "draft" : "published" });
     check(`created ${data.title}`, r.status === 201, r.text);
@@ -117,6 +117,13 @@ async function checkDrafts(send) {
   };
   const draft = await create({ title: "Hidden draft" }, true);
   const live = await create({ title: "Live entry" }, false);
+  for (const title of ["Live entry", "A title long enough that its address has to be cut short to look reasonable"]) {
+    if (title !== live.title) await create({ title }, false);
+    const twin = await create({ title }, false);
+    check("a second entry can share a title", /^[a-z-]{1,50}-2$/.test(twin?.slug ?? ""), twin?.slug);
+  }
+  const japanese = await create({ title: "日本語のタイトル" }, false);
+  check("a title without Latin letters still gets a slug", /^\d{4}-\d{2}-\d{2}$/.test(japanese?.slug ?? ""), japanese?.slug);
   const pulled = await create({ title: "Pulled entry" }, false);
   const edit = await asAdmin("PATCH", `/api/archive/${live.id}?draft=true`, { title: "Hidden edit", _status: "draft" });
   check("saved an unpublished edit", edit.status === 200, edit.text);
@@ -130,6 +137,7 @@ async function checkDrafts(send) {
 
   const page = await asPublic("GET", `/stuff/archive/${live.slug}`);
   check("the live entry's page works", page.status === 200 && page.text.includes("Live entry"), page.status);
+  check("its page shows the image", page.text.includes(image.url));
   check("its page hides the unpublished edit", !page.text.includes("Hidden"));
 
   for (const slug of [draft.slug, "pulled-entry", "never-existed"]) {
@@ -149,6 +157,8 @@ async function checkDrafts(send) {
     if (!query) check("the API shows published entries when signed out", r.text.includes("Live entry"), r.text);
   }
 
+  check("signed-out visitors can't list images", (await send("GET", "/api/media", { host: ADMIN })).status === 403);
+
   const manifest = JSON.parse(fs.readFileSync(".next/server/server-reference-manifest.json", "utf8"));
   const actions = Object.keys({ ...manifest.node, ...manifest.edge });
   check("found the admin's server actions to test", actions.length > 0);
@@ -167,7 +177,7 @@ async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "smoke-"));
   const port = 3990;
   const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", port], {
-    env: { ...process.env, DATA_DIR: dataDir, ADMIN_HOST: ADMIN, PAYLOAD_SECRET: "smoke-only" },
+    env: { ...process.env, DATA_DIR: path.join(dataDir, "not-created-yet"), ADMIN_HOST: ADMIN, PAYLOAD_SECRET: "smoke-only" },
     stdio: ["ignore", "pipe", "pipe"],
   });
   let log = "";
