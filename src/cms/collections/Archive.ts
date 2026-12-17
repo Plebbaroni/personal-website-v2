@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { publishedOrSignedIn } from "../access";
-import { contentFields, linkField } from "../fields";
+import { contentFields, fillSlug, linkField } from "../fields";
 import { fillFromLink } from "../link-details";
 
 export const ARCHIVE_TYPES = ["video", "article", "photo"] as const;
@@ -12,7 +12,7 @@ export const Archive: CollectionConfig = {
   access: { read: publishedOrSignedIn },
   versions: { drafts: true },
   defaultSort: "-date",
-  hooks: { beforeValidate: [fillFromLink] },
+  hooks: { beforeValidate: [fillFromLink, fillSlug] },
   fields: [
     linkField,
     ...contentFields,
