@@ -9,7 +9,7 @@ const hostOf = (url: string) => new URL(url).hostname.replace(/^(www|m)\./, "");
 const isVideo = (url: string) => ["youtube.com", "youtu.be", "vimeo.com"].includes(hostOf(url));
 const isImage = (url: string) => /\.(jpe?g|png|gif|webp|avif)$/i.test(new URL(url).pathname);
 
-export const linkType = (url: string) => (isVideo(url) ? "video" : isImage(url) ? "photo" : "article");
+const linkType = (url: string) => (isVideo(url) ? "video" : isImage(url) ? "photo" : "article");
 
 const ENTITIES: Record<string, string> = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " };
 
@@ -23,9 +23,10 @@ function decode(text: string) {
     .trim();
 }
 
+// The patterns stop at the next "<" so that a malformed page can't make them crawl and block the site.
 function pageDetails(html: string, pageUrl: string): LinkDetails {
   const meta = new Map<string, string>();
-  for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
+  for (const [tag] of html.matchAll(/<meta\b[^<>]*>/gi)) {
     const attribute = (name: string) => {
       const match = tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i"));
       return match?.[1] ?? match?.[2];
@@ -36,7 +37,7 @@ function pageDetails(html: string, pageUrl: string): LinkDetails {
   }
   const image = meta.get("og:image");
   return {
-    title: meta.get("og:title") || decode(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? ""),
+    title: meta.get("og:title") || decode(html.match(/<title[^<>]*>([^<]*)<\/title>/i)?.[1] ?? ""),
     description: meta.get("og:description") || meta.get("description"),
     by: meta.get("author") || meta.get("article:author") || meta.get("og:site_name"),
     image: image && URL.canParse(image, pageUrl) ? new URL(image, pageUrl).href : undefined,
@@ -67,13 +68,17 @@ async function saveCover(payload: Payload, image: string) {
  */
 export const fillFromLink: CollectionBeforeValidateHook = async ({ data, originalDoc, req }) => {
   const url = data?.url;
-  if (!url || url === originalDoc?.url || !/^https?:/i.test(url) || !URL.canParse(url)) return data;
+  const oldUrl = originalDoc?.url;
+  if (!url || url === oldUrl || !/^https?:/i.test(url) || !URL.canParse(url)) return data;
 
-  const filled: Record<string, unknown> = { ...data, type: data.type || linkType(url) };
+  const entry = { ...originalDoc, ...data };
+  const filled: Record<string, unknown> = { ...data };
+  const typeCameFromLink = oldUrl && URL.canParse(oldUrl) && entry.type === linkType(oldUrl);
+  if (!entry.type || typeCameFromLink) filled.type = linkType(url);
   try {
     const details = await fetchDetails(url);
-    for (const field of ["title", "by", "description"] as const) filled[field] = data[field] || details[field];
-    if (!data.cover && details.image) filled.cover = await saveCover(req.payload, details.image);
+    for (const field of ["title", "by", "description"] as const) if (!entry[field]) filled[field] = details[field];
+    if (!entry.cover && details.image) filled.cover = await saveCover(req.payload, details.image);
   } catch (error) {
     req.payload.logger.warn({ err: error }, `Couldn't get all the details of ${url}`);
   }
