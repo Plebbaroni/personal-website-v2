@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "payload": "payload",
+    "smoke": "node scripts/smoke.mjs",
     "predev": "payload migrate"
   },
   "dependencies": {

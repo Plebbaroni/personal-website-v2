@@ -88,12 +88,12 @@ First, record a baseline of the current production build. Then make one commit p
 
 ## Phase 2: CMS and the archive, end to end
 
-1. Add Payload, its SQLite adapter, the Lexical editor and `sharp`. Wrap `next.config.ts` with `withPayload`. Copy the `(payload)` route files from Payload's blank template.
-2. Add `src/payload.config.ts`, `src/cms/fields.ts` and `src/cms/collections/*`. Commit migrations and run them at startup through `prodMigrations`. Turn on SQLite's WAL mode so page reads don't block while a save is in progress, and confirm it with `PRAGMA journal_mode`. Anonymous reads return published items only.
+1. Add Payload, its SQLite adapter, the Lexical editor and `sharp`. Wrap `next.config.ts` with `withPayload`, and switch the project to ES modules, which Payload's command-line tool needs. Copy the `(payload)` route files from Payload's blank template.
+2. Add `src/payload.config.ts`, `src/cms/fields.ts` and `src/cms/collections/*`. Commit migrations and run them at startup through `prodMigrations`. Development runs the same migrations, so after changing a collection run `npm run payload migrate:create <name>`, `npm run payload generate:types` and `npm run payload migrate`. Turn on SQLite's WAL mode so page reads don't block while a save is in progress, and confirm it with `PRAGMA journal_mode`. Anonymous reads return published items only.
 3. Add `src/cms/link-details.ts` by porting `fetchMeta`, `decode` and the type detection from `scripts/add-archive.mjs`. Run it as a save hook on `archive`, `reading` and `music`. It fills only blank fields, has a short timeout, never blocks a save, and stores the cover in `media` so it survives the original going away.
 4. Replace `src/lib/archive.ts` with `src/lib/content.ts`, the only module pages use to read content. It always queries with `overrideAccess: false`, because Payload's local API otherwise **skips access rules and would leak drafts**. Keep `videoEmbed` from the old file.
-5. Point the archive list and entry pages at it. Drop `generateStaticParams` and `dynamicParams = false`, and render `body` with Payload's `RichText`. Unknown slugs must still return a 404 that shows text with JavaScript off and isn't cached.
-6. Add `src/proxy.ts`: return 404 for `/admin` and `/api` unless the host is `ADMIN_HOST` or local dev. The one exception is GET on `/api/media/file/*`, which public images need.
+5. Point the archive list and entry pages at it. Drop `generateStaticParams` and `dynamicParams = false`, and render `body` with Payload's `RichText`. Unknown slugs return an uncached 404. It's blank with JavaScript off, which we accept.
+6. Add `src/proxy.ts`: only `ADMIN_HOST` can reach the CMS, and if it isn't set nobody can. Every other host gets a 404 for `/admin` and `/api`, apart from images under `/api/media/file/`, and can only send GET and HEAD requests. Blocking paths alone isn't enough, because Next accepts the admin's server actions on any page. Images are public even when the post using them is a draft, so uploads get unguessable names. They are also re-encoded, which removes location data.
 7. Delete `scripts/add-archive.mjs`, the `add` script, `content/`, `gray-matter`, `marked`, and `zod` if nothing else uses it.
 
 **Check:** paste a YouTube link, save a draft, confirm it autofills and is not public, publish, and see it on `/stuff/archive` without a restart.
@@ -110,7 +110,6 @@ Build blog, photos, reading, music and now. Reuse `StuffShell`, `shortDate` and 
 - `deploy/cloudflared.yml`, rules in order: `/api/media/file/` → app, `/admin` and `/api` → 404, everything else → app, then the catch-all 404. This is a second lock behind `proxy.ts`.
 - `deploy/deploy.sh`: snapshot the database, pull, build, restart, then run the smoke check.
 - `deploy/backup.sh` and a nightly timer.
-- `scripts/smoke.mjs`: the public/private checks listed under Verification.
 
 **On the Z240**
 1. Start from the VM in the setup checklist. It is a VM because Proxmox staff advise against Docker inside LXC.
@@ -132,11 +131,7 @@ I pause for your go-ahead before the DNS change, the merge and disconnecting Ver
 ## Verification
 
 - **Each phase:** build, lint and typecheck pass, and I click through the affected pages in a browser at desktop and phone widths.
-- **`scripts/smoke.mjs`**, run locally with a spoofed public host, then against `new.` and the live domain:
-  - `/`, `/stuff` and every section return 200.
-  - `/admin`, `/api/users`, `/api/posts` and variants such as `//admin` and `/%61dmin` never reach the CMS.
-  - A draft's URL returns 404, and its title appears on no public page.
-  - A published image loads.
+- **`npm run smoke`** starts the last build on a throwaway database, creates drafts, and checks that the public can reach the site but not the CMS, drafts or unpublished edits. `npm run smoke -- <url>` sends only harmless requests, so run that against `new.` and the live domain.
 - **Tailscale:** `/admin` works from your laptop and phone with it on, and is unreachable with it off.
 - **Durability:** content survives a container rebuild and a VM reboot, and the backup restores into a clean container.
 
