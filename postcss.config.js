@@ -1,4 +1,4 @@
-module.exports = {
+const config = {
   plugins: {
     'postcss-preset-env': {
       stage: 1,
@@ -8,3 +8,5 @@ module.exports = {
     },
   },
 };
+
+export default config;
