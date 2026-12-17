@@ -22,6 +22,8 @@ export default buildConfig({
     client: { url: `file:${path.join(dataDir, "site.db")}` },
     wal: true,
     busyTimeout: 5000,
+    // Dev uses the same migrations as production, so a forgotten one shows up before it ships.
+    push: false,
     prodMigrations: migrations,
   }),
   graphQL: { disable: true },
