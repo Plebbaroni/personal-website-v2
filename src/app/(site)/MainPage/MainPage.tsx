@@ -1,11 +1,11 @@
 import React from 'react'
 import classes from './MainPage.module.css'
-import Sidebar, { type NavItem } from '@/app/components/Sidebar/Sidebar'
-import LandingPageContent from '@/app/components/LandingPageContent/LandingPageContent'
-import ExperienceTimeline from '@/app/components/ExperienceTimeline/ExperienceTimeline'
-import FeaturedProjects from '@/app/components/FeaturedProjects/FeaturedProjects'
-import Footer from '@/app/components/Footer/Footer'
-import BeamBackground from '@/app/components/BeamBackground/BeamBackground'
+import Sidebar, { type NavItem } from '../components/Sidebar/Sidebar'
+import LandingPageContent from '../components/LandingPageContent/LandingPageContent'
+import ExperienceTimeline from '../components/ExperienceTimeline/ExperienceTimeline'
+import FeaturedProjects from '../components/FeaturedProjects/FeaturedProjects'
+import Footer from '../components/Footer/Footer'
+import BeamBackground from '../components/BeamBackground/BeamBackground'
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'home', section: 'home' },
