@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
@@ -12,6 +13,15 @@ import { migrations } from "./migrations";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
+const sqlite = sqliteAdapter({
+  client: { url: `file:${path.join(dataDir, "site.db")}` },
+  wal: true,
+  busyTimeout: 5000,
+  // Dev uses the same migrations as production, so a forgotten one shows up before it ships.
+  push: false,
+  prodMigrations: migrations,
+});
+
 export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || "",
   collections: [Archive, Media, Users],
@@ -24,14 +34,14 @@ export default buildConfig({
     ],
   }),
   sharp,
-  db: sqliteAdapter({
-    client: { url: `file:${path.join(dataDir, "site.db")}` },
-    wal: true,
-    busyTimeout: 5000,
-    // Dev uses the same migrations as production, so a forgotten one shows up before it ships.
-    push: false,
-    prodMigrations: migrations,
-  }),
+  db: {
+    ...sqlite,
+    init(args) {
+      // SQLite creates its file but not the folder around it.
+      fs.mkdirSync(dataDir, { recursive: true });
+      return sqlite.init(args);
+    },
+  },
   graphQL: { disable: true },
   telemetry: false,
   typescript: { outputFile: path.join(dirname, "payload-types.ts") },
