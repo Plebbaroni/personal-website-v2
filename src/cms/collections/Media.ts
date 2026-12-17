@@ -6,7 +6,10 @@ import { dataDir } from "../data-dir";
 export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Image", plural: "Images" },
-  access: { read: () => true },
+  access: {
+    // Anyone can open an image they have the address of, and pages can show them. Only you can list them.
+    read: ({ req, isReadingStaticFile }) => Boolean(req.user || isReadingStaticFile || req.payloadAPI === "local"),
+  },
   upload: {
     staticDir: path.join(dataDir, "media"),
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"],
