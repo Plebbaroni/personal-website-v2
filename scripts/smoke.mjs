@@ -122,6 +122,10 @@ async function checkDrafts(send) {
     const twin = await create({ title }, false);
     check("a second entry can share a title", /^[a-z-]{1,50}-2$/.test(twin?.slug ?? ""), twin?.slug);
   }
+  for (const copy of ["first", "second"]) {
+    const r = await asAdmin("POST", `/api/archive/${live.id}/duplicate`, {});
+    check(`an entry can be duplicated a ${copy} time`, r.status === 201 || r.status === 200, `${r.status} ${r.text}`);
+  }
   const japanese = await create({ title: "日本語のタイトル" }, false);
   check("a title without Latin letters still gets a slug", /^\d{4}-\d{2}-\d{2}$/.test(japanese?.slug ?? ""), japanese?.slug);
   const pulled = await create({ title: "Pulled entry" }, false);
