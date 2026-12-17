@@ -7,15 +7,23 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "add": "node scripts/add-archive.mjs"
+    "add": "node scripts/add-archive.mjs",
+    "payload": "payload"
   },
   "dependencies": {
+    "@payloadcms/db-sqlite": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/richtext-lexical": "3.97.0",
+    "@payloadcms/ui": "3.97.0",
     "framer-motion": "^12.23.24",
+    "graphql": "^16.15.0",
     "gray-matter": "^4.0.3",
     "marked": "^15.0.12",
     "next": "^16.5.3",
+    "payload": "3.97.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
     "zod": "^3.25.76"
   },
   "devDependencies": {

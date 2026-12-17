@@ -1,0 +1,21 @@
+import type { CollectionConfig } from "payload";
+import { publishedOrSignedIn } from "../access";
+import { contentFields, linkField } from "../fields";
+
+export const ARCHIVE_TYPES = ["video", "article", "photo"] as const;
+
+export const Archive: CollectionConfig = {
+  slug: "archive",
+  labels: { singular: "Archive entry", plural: "Archive" },
+  admin: { useAsTitle: "title", defaultColumns: ["title", "type", "date", "_status"] },
+  access: { read: publishedOrSignedIn },
+  versions: { drafts: true },
+  defaultSort: "-date",
+  fields: [
+    linkField,
+    ...contentFields,
+    { name: "type", type: "select", required: true, options: [...ARCHIVE_TYPES], admin: { position: "sidebar" } },
+    { name: "by", type: "text", admin: { position: "sidebar" } },
+    { name: "cover", type: "upload", relationTo: "media", admin: { position: "sidebar" } },
+  ],
+};
