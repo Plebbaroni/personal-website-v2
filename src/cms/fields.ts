@@ -6,7 +6,8 @@ const today = () => `${new Date().toLocaleDateString("en-CA", { timeZone: "Austr
 /** "Tom & Jerry: The Movie" -> "tom-jerry-the-movie" */
 const slugify = (text?: string | null) =>
   text
-    ?.normalize("NFKD")
+    ?.slice(0, 200) // normalize() is very slow on long runs of accents
+    .normalize("NFKD")
     .toLowerCase()
     .replace(/[^\w\s-]/g, "")
     .trim()
@@ -14,16 +15,24 @@ const slugify = (text?: string | null) =>
     .replace(/^-|-$/g, "");
 
 /**
- * Gives a post without a slug one that isn't taken, so two posts can share a
- * title. Titles with nothing to make a slug from, such as Japanese ones, get the date.
+ * Gives a post a slug that isn't taken, from the one typed in or else its
+ * title, so posts can share a title and be duplicated. Titles with nothing to
+ * make a slug from, such as Japanese ones, get the date. An existing slug only
+ * changes when it's edited, so published addresses stay put.
  */
 export const fillSlug: CollectionBeforeValidateHook = async ({ data, originalDoc, collection, operation, req }) => {
-  const post = { ...originalDoc, ...data };
-  if (!post.title || (post.slug && !(operation === "update" && data?.generateSlug))) return data;
+  const existing = operation === "update" ? originalDoc : undefined;
+  const regenerate = existing && data?.generateSlug;
+  const unedited = data?.slug === undefined || data.slug === existing?.slug;
+  if (existing?.slug && unedited && !regenerate) return data;
 
-  const base = slugify(post.title)?.slice(0, 50).replace(/-$/, "") || (post.date || today()).slice(0, 10);
+  const post = { ...existing, ...data };
+  const source = (!regenerate && data?.slug) || post.title;
+  if (!source) return data;
+
+  const base = slugify(source)?.slice(0, 50).replace(/-$/, "") || (post.date || today()).slice(0, 10);
   const taken = async (slug: string) => {
-    const where = { slug: { equals: slug }, ...(originalDoc?.id && { id: { not_equals: originalDoc.id } }) };
+    const where = { slug: { equals: slug }, ...(existing && { id: { not_equals: existing.id } }) };
     return (await req.payload.count({ collection: collection.slug, where })).totalDocs > 0;
   };
   let slug = base;

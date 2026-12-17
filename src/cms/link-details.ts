@@ -77,7 +77,7 @@ export const fillFromLink: CollectionBeforeValidateHook = async ({ data, origina
   if (!entry.type || typeCameFromLink) filled.type = linkType(url);
   try {
     const details = await fetchDetails(url);
-    for (const field of ["title", "by", "description"] as const) if (!entry[field]) filled[field] = details[field];
+    for (const field of ["title", "by", "description"] as const) if (!entry[field]) filled[field] = details[field]?.slice(0, 500);
     if (!entry.cover && details.image) filled.cover = await saveCover(req.payload, details.image);
   } catch (error) {
     req.payload.logger.warn({ err: error }, `Couldn't get all the details of ${url}`);
