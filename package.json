@@ -27,5 +27,8 @@
     "eslint-config-next": "15.5.6",
     "postcss-preset-env": "^10.4.0",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=24.22.3 <25"
   }
 }
