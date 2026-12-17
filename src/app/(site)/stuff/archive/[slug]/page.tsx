@@ -8,6 +8,9 @@ import StuffShell from "../../StuffShell";
 import { stuffNav } from "../../nav";
 import classes from "./Entry.module.css";
 
+// Every entry is generated at build time; unknown slugs 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getArchive().map((e) => ({ slug: e.slug }));
 }

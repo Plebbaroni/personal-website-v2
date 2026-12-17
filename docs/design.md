@@ -82,7 +82,7 @@ First, record a baseline of the current production build. Then make one commit p
 | 3 | Remove the unused `webpack` block from `next.config.ts` | Comparison passes |
 | 4 | Upgrade to Next 16.5.3 and React 19.3.1 | Comparison passes |
 | 5 | Upgrade TypeScript to 6.0.x (lint tooling doesn't support 6.1+) and `eslint-config-next` to 16.5.3, and update `eslint.config.mjs`. ESLint stays on 9 | Typecheck and lint have no errors |
-| 6 | Move `src/app/*` into `src/app/(site)/`, because Payload needs its own root layout. Fix six imports in `MainPage.tsx` and the CSS path in `components.json` | Comparison passes |
+| 6 | Move `src/app/*` into `src/app/(site)/`, because Payload needs its own root layout. Fix six imports in `MainPage.tsx` and the CSS path in `components.json`. Add `src/app/global-not-found.tsx`, because no layout sits above the route groups to give 404 pages the site's title and favicon | Comparison passes |
 
 **Comparison:** a scratch Playwright script checks `/`, `/stuff`, `/stuff/archive`, an archive entry and a 404 at desktop and phone widths, covering text, status codes, screenshots, the sidebar and the archive filters. It fixes the random seed and clock, because the beams and activity text are random. It uses temporary sample entries that are never committed.
 
@@ -92,7 +92,7 @@ First, record a baseline of the current production build. Then make one commit p
 2. Add `src/payload.config.ts`, `src/cms/fields.ts` and `src/cms/collections/*`. Commit migrations and run them at startup through `prodMigrations`. Turn on SQLite's WAL mode so page reads don't block while a save is in progress, and confirm it with `PRAGMA journal_mode`. Anonymous reads return published items only.
 3. Add `src/cms/link-details.ts` by porting `fetchMeta`, `decode` and the type detection from `scripts/add-archive.mjs`. Run it as a save hook on `archive`, `reading` and `music`. It fills only blank fields, has a short timeout, never blocks a save, and stores the cover in `media` so it survives the original going away.
 4. Replace `src/lib/archive.ts` with `src/lib/content.ts`, the only module pages use to read content. It always queries with `overrideAccess: false`, because Payload's local API otherwise **skips access rules and would leak drafts**. Keep `videoEmbed` from the old file.
-5. Point the archive list and entry pages at it. Drop `generateStaticParams` and `dynamicParams = false`, and render `body` with Payload's `RichText`.
+5. Point the archive list and entry pages at it. Drop `generateStaticParams` and `dynamicParams = false`, and render `body` with Payload's `RichText`. Unknown slugs must still return a 404 that shows text with JavaScript off and isn't cached.
 6. Add `src/proxy.ts`: return 404 for `/admin` and `/api` unless the host is `ADMIN_HOST` or local dev. The one exception is GET on `/api/media/file/*`, which public images need.
 7. Delete `scripts/add-archive.mjs`, the `add` script, `content/`, `gray-matter`, `marked`, and `zod` if nothing else uses it.
 
