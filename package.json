@@ -7,7 +7,6 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "add": "node scripts/add-archive.mjs",
     "payload": "payload",
     "predev": "payload migrate"
   },
@@ -18,16 +17,13 @@
     "@payloadcms/ui": "3.97.0",
     "framer-motion": "^12.23.24",
     "graphql": "^16.15.0",
-    "gray-matter": "^4.0.3",
     "ipaddr.js": "^2.5.0",
-    "marked": "^15.0.12",
     "next": "^16.5.3",
     "payload": "3.97.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.6",
-    "undici": "^7.30.5",
-    "zod": "^3.25.76"
+    "undici": "^7.30.5"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

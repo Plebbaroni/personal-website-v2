@@ -1,30 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getArchive, getArchiveEntry } from "@/lib/archive";
+import { RichText } from "@payloadcms/richtext-lexical/react";
+import { getArchiveEntry } from "@/lib/content";
 import { shortDate } from "@/lib/dates";
 import layout from "../../../MainPage/MainPage.module.css";
 import StuffShell from "../../StuffShell";
 import { stuffNav } from "../../nav";
 import classes from "./Entry.module.css";
 
-// Every entry is generated at build time; unknown slugs 404.
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return getArchive().map((e) => ({ slug: e.slug }));
-}
-
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const entry = getArchiveEntry((await params).slug);
+  const entry = await getArchiveEntry((await params).slug);
   if (!entry) return {};
   return { title: `${entry.title} / archive`, description: entry.description };
 }
 
 export default async function Page({ params }: Props) {
-  const entry = getArchiveEntry((await params).slug);
+  const entry = await getArchiveEntry((await params).slug);
   if (!entry) notFound();
 
   return (
@@ -68,7 +62,7 @@ export default async function Page({ params }: Props) {
             )
           )}
 
-          {entry.html && <div className={classes.prose} dangerouslySetInnerHTML={{ __html: entry.html }} />}
+          {entry.body && <RichText data={entry.body} className={classes.prose} />}
 
           {entry.tags.length > 0 && <p className={classes.tags}>{entry.tags.map((t) => `#${t}`).join("  ")}</p>}
 

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import layout from "../../MainPage/MainPage.module.css";
 import { shortDate } from "@/lib/dates";
-import type { ArchiveType } from "@/lib/archive";
+import type { ArchiveType } from "@/lib/content";
 import classes from "./Archive.module.css";
 
 export type ArchiveListItem = {
@@ -12,7 +12,7 @@ export type ArchiveListItem = {
   type: ArchiveType;
   title: string;
   description: string;
-  by?: string;
+  by?: string | null;
   added: string;
   image?: string;
 };
